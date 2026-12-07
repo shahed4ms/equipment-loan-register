@@ -1,2 +1,32 @@
-# equipment-loan-register
-Python and SQLite CLI that prevents duplicate equipment loans | Daily project 2026-12-07 (India)
+# Equipment Loan Register
+
+A Python CLI for a lab or small office to track who has each shared item.
+A SQLite partial unique index enforces one active loan per asset, even when
+separate CLI processes use the same database. Returns preserve the loan
+history. All user-supplied values are passed as SQL parameters.
+
+## Setup and demo
+
+Use Python 3.10+ with SQLite 3.24+. No external packages are required.
+The asset and borrower below are fictional. Run the demo with a fresh database.
+
+```sh
+python3 loan_register.py --db demo.db checkout CAM-01 Alex
+python3 loan_register.py --db demo.db list
+python3 loan_register.py --db demo.db return CAM-01
+python3 -m unittest -v
+```
+
+```text
+Checked out CAM-01 to Alex.
+CAM-01	Alex
+Returned CAM-01.
+```
+
+A duplicate checkout exits with status 1 and leaves the active loan intact.
+Asset IDs are case-sensitive. This is a local single-file register with no
+asset catalogue, user authentication, or due-date tracking.
+
+**Resume bullet** — Built a Python and SQLite equipment register that prevents
+duplicate active loans with a partial unique index, verified across two
+database connections.
