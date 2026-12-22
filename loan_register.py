@@ -54,6 +54,8 @@ def main():
     add.add_argument("borrower", type=nonempty)
     commands.add_parser("return").add_argument("asset", type=nonempty)
     commands.add_parser("list")
+    history = commands.add_parser("history", help="show all loans for an asset")
+    history.add_argument("asset", type=nonempty)
     args = parser.parse_args()
 
     try:
@@ -67,6 +69,14 @@ def main():
                 if not checkin(db, args.asset):
                     parser.exit(1, f"{args.asset} has no active loan.\n")
                 print(f"Returned {args.asset}.")
+            elif args.command == "history":
+                print("borrower\tchecked_out_at_utc\treturned_at_utc")
+                for borrower, checked_out, returned in db.execute(
+                    """SELECT borrower, checked_out_at, returned_at FROM loans
+                       WHERE asset = ? ORDER BY id DESC""",
+                    (args.asset,),
+                ):
+                    print(f"{borrower}\t{checked_out}\t{returned or 'active'}")
             else:
                 for asset, borrower in db.execute(
                     "SELECT asset, borrower FROM loans WHERE returned_at IS NULL ORDER BY asset"

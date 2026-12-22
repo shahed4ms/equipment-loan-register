@@ -30,3 +30,11 @@ asset catalogue, user authentication, or due-date tracking.
 **Resume bullet** — Built a Python and SQLite equipment register that prevents
 duplicate active loans with a partial unique index, verified across two
 database connections.
+
+## View an asset's loan history
+
+```sh
+python3 loan_register.py --db loans.db history "Camera-01"
+```
+
+The report shows borrowers and UTC timestamps, newest checkout first. Active loans show `active` in the return column. An asset with no loans produces only the header.
