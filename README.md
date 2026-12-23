@@ -38,3 +38,11 @@ python3 loan_register.py --db loans.db history "Camera-01"
 ```
 
 The report shows borrowers and UTC timestamps, newest checkout first. Active loans show `active` in the return column. An asset with no loans produces only the header.
+
+## Find active loans by borrower
+
+```sh
+python3 loan_register.py --db loans.db list --borrower "Sam Rivera"
+```
+
+The filter matches the exact borrower name. Results include active loans only and stay sorted by asset.
