@@ -54,6 +54,7 @@ def main():
     add.add_argument("borrower", type=nonempty)
     commands.add_parser("return").add_argument("asset", type=nonempty)
     active = commands.add_parser("list")
+    active.add_argument("--show-checkout-date", action="store_true", help="include the UTC checkout timestamp")
     active.add_argument("--borrower", type=nonempty, help="filter by exact borrower name")
     history = commands.add_parser("history", help="show all loans for an asset")
     history.add_argument("asset", type=nonempty)
@@ -79,13 +80,14 @@ def main():
                 ):
                     print(f"{borrower}\t{checked_out}\t{returned or 'active'}")
             else:
-                query = "SELECT asset, borrower FROM loans WHERE returned_at IS NULL"
+                query = "SELECT asset, borrower, checked_out_at FROM loans WHERE returned_at IS NULL"
                 parameters = ()
                 if args.borrower is not None:
                     query += " AND borrower = ?"
                     parameters = (args.borrower,)
-                for asset, borrower in db.execute(query + " ORDER BY asset", parameters):
-                    print(f"{asset}\t{borrower}")
+                for asset, borrower, checked_out in db.execute(query + " ORDER BY asset", parameters):
+                    fields = (asset, borrower, checked_out) if args.show_checkout_date else (asset, borrower)
+                    print("\t".join(fields))
     except sqlite3.Error as error:
         parser.exit(1, f"Database error: {error}\n")
 

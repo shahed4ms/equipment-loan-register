@@ -46,3 +46,11 @@ python3 loan_register.py --db loans.db list --borrower "Sam Rivera"
 ```
 
 The filter matches the exact borrower name. Results include active loans only and stay sorted by asset.
+
+## Show checkout dates for active loans
+
+```sh
+python3 loan_register.py --db loans.db list --show-checkout-date
+```
+
+The third tab-separated column contains the checkout timestamp in UTC. This works with `--borrower` and uses timestamps already recorded in existing databases.
